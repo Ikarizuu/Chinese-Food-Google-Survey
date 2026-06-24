@@ -2,103 +2,258 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chinese Food Survey</title>
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
     body {
-      font-family: Arial, sans-serif;
-      background: #f9f9f9;
-      padding: 20px;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #333333;
+      padding: 40px 20px;
+      line-height: 1.5;
     }
     form {
-      background: #fff;
-      padding: 20px;
-      max-width: 500px;
-      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      max-width: 520px;
+      margin: 0 auto;
       border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid #bd1c1c;
     }
-    label {
+    label, .dropdown-label {
       display: block;
-      margin-top: 15px;
+      margin-top: 20px;
       font-weight: bold;
     }
     input[type="text"],
-    select,
     textarea {
       width: 100%;
-      padding: 8px;
-      margin-top: 5px;
+      padding: 12px;
+      margin-top: 6px;
       border-radius: 4px;
-      border: 1px solid #ccc;
-      box-sizing: border-box;
+      border: 1px solid #bd1c1c;
+      background-color: #f8fafc;
+      font-size: 1rem;
+      font-family: inherit;
+      color: #334155;
+      transition: all 0.2s ease-in-out;
+    }
+    input[type="text"]:focus,
+    textarea:focus,
+    .custom-dropdown.focus .dropdown-selected {
+      outline: none;
+      border-color: #a01616;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(189, 28, 28, 0.15);
     }
     fieldset {
-      margin-top: 20px;
-      padding: 10px;
+      margin-top: 24px;
+      padding: 16px;
       border-radius: 5px;
-      border: 1px solid #ddd;
+      border: 1px solid #bd1c1c;
+      background-color: #f8fafc;
+    }
+    legend {
+      font-weight: bold;
+      font-size: 0.95rem;
+      color: #333333;
+      padding: 0 8px;
+    }
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      margin-top: 8px;
+    }
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 0;
+      font-weight: normal;
+      cursor: pointer;
+    }
+    .radio-label input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #bd1c1c;
+      cursor: pointer;
+    }
+    
+    .custom-dropdown {
+      position: relative;
+      margin-top: 6px;
+    }
+    .dropdown-selected {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #bd1c1c;
+      background-color: #f8fafc;
+      border-radius: 4px;
+      font-size: 1rem;
+      color: #475569;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      transition: all 0.2s ease-in-out;
+    }
+    .dropdown-selected::after {
+      content: '▼';
+      font-size: 0.7rem;
+      color: #bd1c1c;
+    }
+    .dropdown-options {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: white;
+      border: 1px solid #bd1c1c;
+      border-radius: 4px;
+      margin-top: 4px;
+      list-style: none;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .dropdown-options.show {
+      display: block;
+    }
+    .dropdown-options li {
+      padding: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      color: #334155;
+      transition: background 0.1s, color 0.1s;
+    }
+
+    .dropdown-options li:hover {
+      background-color: #bd1c1c;
+      color: white;
+    }
+    
+    textarea {
+      resize: vertical;
+      min-height: 100px;
     }
     button {
-      margin-top: 20px;
-      padding: 10px 20px;
-      background: #e40800;
+      width: 100%;
+      margin-top: 28px;
+      padding: 14px;
+      background: #bd1c1c;
       color: white;
+      font-size: 1rem;
+      font-weight: 600;
       border: none;
       border-radius: 4px;
       cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 2px 4px rgba(189, 28, 28, 0.2);
     }
     button:hover {
-      background: #6e1212;
+      background: #a01616;
     }
-    
-    .radio-label {
-      display: inline-block;
-      margin-top: 5px;
-      margin-right: 15px;
-      font-weight: normal;
-      cursor: pointer;
+    button:active {
+      transform: scale(0.98);
     }
   </style>
 </head>
 <body>
 
 <form id="googleForm">
-  <label for="name">Name</label>
-  <input type="text" name="name" id="name" placeholder="Your name here..." required>
+  <label for="name">Full Name</label>
+  <input type="text" name="name" id="name" placeholder="Enter your name" required>
 
   <fieldset>
     <legend>Do you like Chinese food?</legend>
-    <label class="radio-label"><input type="radio" name="likesChineseFood" value="Yes" required> Yes</label>
-    <label class="radio-label"><input type="radio" name="likesChineseFood" value="No"> No</label>
+    <div class="radio-group">
+      <label class="radio-label">
+        <input type="radio" name="likesChineseFood" value="Yes" required> Yes
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="likesChineseFood" value="No"> No
+      </label>
+    </div>
   </fieldset>
  
-  <label for="foodType">What type of Chinese food do you prefer?</label>
-  <select name="foodType" id="foodType" required>
-    <option value="" disabled selected>Select an option</option>
-    <option value="Dimsum">Dimsum</option>
-    <option value="Soup">Soup</option>
-    <option value="Noodles">Noodles</option>
-    <option value="Fried Dish">Fried Dish</option>
-    <option value="Other">Other</option>
-  </select>
+  <span class="dropdown-label">What type of Chinese food do you prefer?</span>
+  <div class="custom-dropdown" id="dropdownWrapper">
+    <div class="dropdown-selected" id="dropdownSelected">Select an option</div>
+    <ul class="dropdown-options" id="dropdownOptions">
+      <li data-value="Dimsum">Dimsum</li>
+      <li data-value="Soup">Soup</li>
+      <li data-value="Noodles">Noodles</li>
+      <li data-value="Fried Dish">Fried Dish</li>
+      <li data-value="Other">Other</li>
+    </ul>
+    <input type="hidden" name="foodType" id="foodType" required>
+  </div>
  
   <label for="specificDish">What is the specific name of the dish?</label>
-  <textarea name="specificDish" id="specificDish" rows="4" placeholder="e.g., Siomai, Mapo Tofu, Xiao Long Bao..." required></textarea>
+  <textarea name="specificDish" id="specificDish" placeholder="e.g., Siomai, Mapo Tofu, Xiao Long Bao..." required></textarea>
  
-  <button type="submit">Submit</button>
+  <button type="submit">Submit Survey</button>
 </form>
  
 <script>
-  // Ensure this URL matches your newly deployed web app URL from Apps Script
+  //Script logic for handling the custom markup dropdown behavior
+  const dropdownWrapper = document.getElementById('dropdownWrapper');
+  const selected = document.getElementById('dropdownSelected');
+  const optionsContainer = document.getElementById('dropdownOptions');
+  const hiddenInput = document.getElementById('foodType');
+
+  selected.addEventListener('click', (e) => {
+    e.stopPropagation();
+    optionsContainer.classList.toggle('show');
+    dropdownWrapper.classList.toggle('focus');
+  });
+
+  optionsContainer.querySelectorAll('li').forEach(option => {
+    option.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selected.innerText = option.innerText;
+      selected.style.color = '#334155';
+      hiddenInput.value = option.getAttribute('data-value');
+      optionsContainer.classList.remove('show');
+      dropdownWrapper.classList.remove('focus');
+    });
+  });
+
+  window.addEventListener('click', () => {
+    optionsContainer.classList.remove('show');
+    dropdownWrapper.classList.remove('focus');
+  });
+
+  //the address which you will attach here will be generated in the Google Apps Script
   const scriptURL = 'https://script.google.com/macros/s/AKfycbwtaXIyeKZWV0oQEWRWGKweR5hGjJ_yzT2Y1XXX5mrh3gVjLZ_uJvlmH4Kf64gCru0Icg/exec';
   const form = document.getElementById('googleForm');
  
+  //When the user clicks the submit button, this function runs.
   form.addEventListener('submit', e => {
-    e.preventDefault(); 
+    e.preventDefault(); //This stops the browser’s default action of reloading
+    
+    //Quick validation check to make sure they picked a choice from our custom UI dropdown box
+    if (!hiddenInput.value) {
+      alert("Please select a preferred type of Chinese food!");
+      return;
+    }
+
     fetch(scriptURL, { method: 'POST', body: new FormData(form)})
       .then(response => {
         alert("Form submitted successfully!");
         form.reset();
+        selected.innerText = "Select an option"; // resets UI placeholder back to original string
+        selected.style.color = '#475569';
+        hiddenInput.value = "";
       })
       .catch(error => alert('Error!', error.message));
   });
