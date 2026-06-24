@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chinese Food Survey</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    fieldset {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #e40800;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #6e1212;
+    }
+    
+    .radio-label {
+      display: inline-block;
+      margin-top: 5px;
+      margin-right: 15px;
+      font-weight: normal;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<form id="googleForm">
+  <label for="name">Name</label>
+  <input type="text" name="name" id="name" placeholder="Your name here..." required>
+
+  <fieldset>
+    <legend>Do you like Chinese food?</legend>
+    <label class="radio-label"><input type="radio" name="likesChineseFood" value="Yes" required> Yes</label>
+    <label class="radio-label"><input type="radio" name="likesChineseFood" value="No"> No</label>
+  </fieldset>
+ 
+  <label for="foodType">What type of Chinese food do you prefer?</label>
+  <select name="foodType" id="foodType" required>
+    <option value="" disabled selected>Select an option</option>
+    <option value="Dimsum">Dimsum</option>
+    <option value="Soup">Soup</option>
+    <option value="Noodles">Noodles</option>
+    <option value="Fried Dish">Fried Dish</option>
+    <option value="Other">Other</option>
+  </select>
+ 
+  <label for="specificDish">What is the specific name of the dish?</label>
+  <textarea name="specificDish" id="specificDish" rows="4" placeholder="e.g., Siomai, Mapo Tofu, Xiao Long Bao..." required></textarea>
+ 
+  <button type="submit">Submit</button>
+</form>
+ 
+<script>
+  // Ensure this URL matches your newly deployed web app URL from Apps Script
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbwtaXIyeKZWV0oQEWRWGKweR5hGjJ_yzT2Y1XXX5mrh3gVjLZ_uJvlmH4Kf64gCru0Icg/exec';
+  const form = document.getElementById('googleForm');
+ 
+  form.addEventListener('submit', e => {
+    e.preventDefault(); 
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+        alert("Form submitted successfully!");
+        form.reset();
+      })
+      .catch(error => alert('Error!', error.message));
+  });
+</script>
+ 
+</body>
+</html>
